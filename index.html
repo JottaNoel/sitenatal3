@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Surpresa 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --scale: 1;
+    --px: 0px;
+    --py: 0px;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at center, #120000 0%, #050000 40%, #000 80%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Special Elite', monospace;
+    color: #b11226;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+
+/* BASE DOS PSEUDO-ELEMENTOS */
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* FUMAÇA */
+body::before {
+    background: radial-gradient(circle at center,
+        rgba(255,255,255,0.03) 0%,
+        rgba(0,0,0,0.9) 60%);
+    animation: fumaça 30s linear infinite;
+}
+
+/* RUÍDO / GRAIN */
+body::after {
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,0.02),
+            rgba(255,255,255,0.02) 1px,
+            transparent 1px,
+            transparent 2px
+        );
+    animation: ruido 0.3s infinite;
+    opacity: 0.4;
+}
+
+@keyframes fumaça {
+    0% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(-10%, -5%) scale(1.1); }
+    100% { transform: translate(0,0) scale(1); }
+}
+
+@keyframes ruido {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(-1%, 1%); }
+    50% { transform: translate(1%, -1%); }
+    75% { transform: translate(-1%, -1%); }
+    100% { transform: translate(0,0); }
+}
+
+
+@keyframes fundoMover {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+
+
+.titulo {
+    font-size: 2.6rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    position: relative;
+    animation: flicker 4s infinite;
+    text-shadow:
+        0 0 6px rgba(177,18,38,0.6),
+        0 0 20px rgba(80,0,0,0.8);
+}
+
+@keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        opacity: 1;
+    }
+    20%, 24%, 55% {
+        opacity: 0.2;
+    }
+}
+
+.imagem-animada {
+    margin: 40px auto;
+    width: 420px;
+    max-width: 90vw;
+    animation: flutuar 5s ease-in-out infinite;
+    transition: transform 0.25s ease;
+    will-change: transform;
+    transform:
+        translate(var(--px), var(--py))
+        scale(var(--scale));
+}
+
+.imagem-animada img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow:
+        0 0 25px rgba(177,18,38,0.4),
+        0 0 60px rgba(40,0,0,0.8);
+    animation: zoom 6s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes zoom {
+    0% { filter: brightness(0.85); }
+    50% { filter: brightness(1.05); }
+    100% { filter: brightness(0.85); }
+}
+</style>
+</head>
+
+<body id="site">
+
+<div class="container">
+    <div class="titulo">
+        Você chegou até aqui…<br>
+        agora não tem volta 💘
+    </div>
+
+    <div class="imagem-animada" id="imagem">
+        <img src="img/Vale.jpg" alt="Surpresa">
+    </div>
+</div>
+
+<audio id="somSuspense" src="img/suspense.mp3" loop></audio>
+
+<script>
+const root = document.documentElement;
+const site = document.getElementById('site');
+const som = document.getElementById('somSuspense');
+const imagem = document.getElementById('imagem');
+
+let somIniciado = false;
+
+// SOM DE FUNDO APÓS INTERAÇÃO
+site.addEventListener('click', () => {
+    if (!somIniciado) {
+        som.volume = 0.35;
+        som.play();
+        somIniciado = true;
+    }
+});
+
+// ZOOM NO HOVER
+imagem.addEventListener('mouseenter', () => {
+    root.style.setProperty('--scale', '1.15');
+});
+
+imagem.addEventListener('mouseleave', () => {
+    root.style.setProperty('--scale', '1');
+});
+
+// PARALLAX
+document.addEventListener('mousemove', (e) => {
+    const x = (window.innerWidth / 2 - e.clientX) / 30;
+    const y = (window.innerHeight / 2 - e.clientY) / 30;
+
+    root.style.setProperty('--px', `${x}px`);
+    root.style.setProperty('--py', `${y}px`);
+});
+</script>
+
+</body>
+</html>
